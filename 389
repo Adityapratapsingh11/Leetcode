@@ -1,0 +1,12 @@
+class Solution:
+    def findTheDifference(self, s: str, t: str) -> str:
+        if s == "":
+            return t
+        words = {}
+        for char in s:
+            words[char] = words.get(char,0)+1
+        
+        for char in t:
+            if words.get(char,0) == 0:
+                return char
+            words[char] -=1
