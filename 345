@@ -1,0 +1,17 @@
+class Solution:
+    def reverseVowels(self, s: str) -> str:
+        char = set("aeiouAEIOU")
+        words = list(s)
+        left , right = 0 , len(s)-1
+
+        while left < right:
+            while left < right and words[left] not in char:
+                left = left + 1
+            while left < right and words[right] not in char:
+                right = right -1
+            
+            words[left] , words[right] = words[right] , words[left]
+            left +=1
+            right -=1
+        
+        return "".join(words)
